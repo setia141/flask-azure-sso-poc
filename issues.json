@@ -1,0 +1,48 @@
+[
+  {
+    "key": "AZ6fnne3N9HAwYd6hZ_z",
+    "rule": "python:S8392",
+    "severity": "BLOCKER",
+    "component": "setia141_flask-azure-sso-poc:app.py",
+    "project": "setia141_flask-azure-sso-poc",
+    "line": 130,
+    "hash": "7dca73de8ae7e3cc1768e17af6ea219a",
+    "textRange": {
+      "startLine": 130,
+      "endLine": 130,
+      "startOffset": 4,
+      "endOffset": 11
+    },
+    "flows": [],
+    "status": "OPEN",
+    "message": "Avoid binding the application to all network interfaces.",
+    "effort": "5min",
+    "debt": "5min",
+    "author": "123716072+setia141@users.noreply.github.com",
+    "tags": [
+      "deployment",
+      "fastapi",
+      "flask",
+      "least-privilege",
+      "network",
+      "uvicorn"
+    ],
+    "creationDate": "2026-03-11T14:12:40+0000",
+    "updateDate": "2026-06-07T01:06:46+0000",
+    "type": "VULNERABILITY",
+    "organization": "setia141-1",
+    "cleanCodeAttribute": "CONVENTIONAL",
+    "cleanCodeAttributeCategory": "CONSISTENT",
+    "impacts": [
+      {
+        "softwareQuality": "SECURITY",
+        "severity": "BLOCKER"
+      }
+    ],
+    "issueStatus": "OPEN",
+    "projectName": "flask-azure-sso-poc",
+    "internalTags": [],
+    "lastChangeAnalysisUuid": "30f55321-2b31-4caf-9573-dbf6a7bc9afa",
+    "lastChangeSource": "ANALYSIS"
+  }
+]
