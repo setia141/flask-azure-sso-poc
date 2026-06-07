@@ -1,0 +1,18 @@
+{
+  "language": "python",
+  "framework": "flask",
+  "build_tool": "pip",
+  "test_framework": "pytest",
+  "http_client": "requests",
+  "http_mock_library": "pytest-httpserver",
+  "http_mock_present": false,
+  "http_mock_dependency": "pytest-httpserver==1.0.8",
+  "coverage_tool_present": false,
+  "coverage_tool": null,
+  "url_config_pattern": "env-vars",
+  "test_override_method": "monkeypatch-env",
+  "sonarqube_rule_prefix": "python:",
+  "build_command": "pip install -r requirements.txt",
+  "test_command": "pytest",
+  "confidence": "high"
+}

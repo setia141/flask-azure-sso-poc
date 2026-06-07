@@ -1,0 +1,18 @@
+{
+  "language": "python",
+  "coverage_tool": null,
+  "coverage_summary": "",
+  "overall_needs_tests": true,
+  "files": {
+    "app.py": {
+      "has_tests": false,
+      "test_file": null,
+      "expected_test_path": "tests\\test_app.py",
+      "coverage_pct": 0.0,
+      "uncovered_lines": [],
+      "covered_lines": [],
+      "needs_tests": true,
+      "callers": []
+    }
+  }
+}
