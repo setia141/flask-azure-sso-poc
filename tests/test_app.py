@@ -1,5 +1,7 @@
+import ast
+import pathlib
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 
 @pytest.fixture
@@ -20,25 +22,36 @@ def test_health_endpoint_returns_healthy(client):
     assert data["service"] == "Flask Azure SSO"
 
 
-def test_main_does_not_bind_to_all_interfaces():
-    """Verify app.run is not called with host='0.0.0.0'."""
-    import ast, pathlib
-
-    source = pathlib.Path("app.py").read_text()
-    tree = ast.parse(source)
-
+def _get_main_block_host(tree):
     for node in ast.walk(tree):
-        if not (isinstance(node, ast.If) and isinstance(node.test, ast.Compare)):
-            continue
-        # Find: if __name__ == '__main__':
-        left = node.test.left
-        if not (isinstance(left, ast.Name) and left.id == "__name__"):
+        if not _is_name_eq_main(node):
             continue
         for stmt in ast.walk(ast.Module(body=node.body, type_ignores=[])):
-            if not isinstance(stmt, ast.Call):
-                continue
-            for kw in stmt.keywords:
-                if kw.arg == "host" and isinstance(kw.value, ast.Constant):
-                    assert kw.value.value != "0.0.0.0", (
-                        "app.run must not bind to 0.0.0.0 — use '127.0.0.1' instead."
-                    )
+            host = _extract_host_kwarg(stmt)
+            if host is not None:
+                return host
+    return None
+
+
+def _is_name_eq_main(node):
+    return (
+        isinstance(node, ast.If)
+        and isinstance(node.test, ast.Compare)
+        and isinstance(node.test.left, ast.Name)
+        and node.test.left.id == "__name__"
+    )
+
+
+def _extract_host_kwarg(node):
+    if not isinstance(node, ast.Call):
+        return None
+    for kw in node.keywords:
+        if kw.arg == "host" and isinstance(kw.value, ast.Constant):
+            return kw.value.value
+    return None
+
+
+def test_main_does_not_bind_to_all_interfaces():
+    tree = ast.parse(pathlib.Path("app.py").read_text())
+    host = _get_main_block_host(tree)
+    assert host != "0.0.0.0", "app.run must not bind to 0.0.0.0 — use '127.0.0.1' instead."
